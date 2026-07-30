@@ -4,6 +4,7 @@
 node_modules/
 jspm_packages/
 web_modules/
+**/node_modules/
 .pnpm-store/
 .yarn/
 !.yarn/patches
@@ -35,6 +36,7 @@ out/
 .env.development.local
 .env.test.local
 .env.production.local
+**/.env
 *.pem
 *.key
 *.cert
