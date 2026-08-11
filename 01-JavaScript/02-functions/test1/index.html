@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Life in Weeks challenge</h1>
+    <p>Enter your age:</p>
+    <div style="margin-bottom: 25px">
+      <input type="number" id="ageInput" placeholder="Enter your age" />
+      <button id="calculateButton">Calculate</button>
+    </div>
+    <p style="display: none" id="result"></p>
+    <script>
+      const ageInput = document.getElementById("ageInput");
+      const calculateButton = document.getElementById("calculateButton");
+      const result = document.getElementById("result");
+
+      function lifeInWeeks(age) {
+        const yearsRemain = 90 - age;
+        const weeksRemain = yearsRemain * 52;
+        const monthsRemain = yearsRemain * 12;
+        const daysRemain = yearsRemain * 365;
+        return { yearsRemain, weeksRemain, monthsRemain, daysRemain };
+      }
+
+      calculateButton.addEventListener("click", function () {
+        const age = ageInput.value;
+        if (isNaN(age) || age < 0) {
+          alert("Please enter a valid age.");
+          return;
+        } else if (age >= 90) {
+          result.textContent =
+            "You have such a long life! You live more than 90 years.";
+          result.style.display = "block";
+          return;
+        }
+        const { yearsRemain, weeksRemain, monthsRemain, daysRemain } =
+          lifeInWeeks(age);
+        result.textContent = `You have ${daysRemain} days, ${weeksRemain} weeks and ${monthsRemain} months left.
+`;
+        result.style.display = "block";
+      });
+    </script>
+  </body>
+</html>
