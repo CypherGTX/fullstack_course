@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div>
+      <h1>Enter your message here:</h1>
+      <div id="post-wrapper">
+        <textarea
+          maxlength="280"
+          rows="8"
+          cols="50"
+          id="message"
+          placeholder="Write your message..."
+        ></textarea>
+        <p id="char-info" style="display: none">
+          You have written <span id="char-count">0/280</span> characters.
+          <span id="char-remain">280</span> characters remaining.
+        </p>
+      </div>
+    </div>
+    <script>
+      const message = document.getElementById("message");
+      const charCount = document.getElementById("char-count");
+      const charRemain = document.getElementById("char-remain");
+      const charInfo = document.getElementById("char-info");
+      const maxLength = message.maxLength;
+
+      message.addEventListener("input", () => {
+        const currentLength = message.value.length;
+        const remainingLength = maxLength - currentLength;
+        const wrapper = document.getElementById("post-wrapper");
+
+        charInfo.style.display = currentLength > 0 ? "block" : "none";
+
+        charCount.textContent = `${currentLength}/${maxLength}`;
+        charRemain.textContent = remainingLength;
+
+        if (remainingLength === 0) {
+          charRemain.style.color = "red";
+        } else {
+          charRemain.style.color = "black";
+        }
+      });
+    </script>
+  </body>
+</html>
